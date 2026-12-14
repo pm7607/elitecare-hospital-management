@@ -1,0 +1,285 @@
+:root {
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --secondary: #0f172a;
+    --background: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #334155;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #ffffff;
+    /* Clean light canvas base */
+    position: relative;
+    overflow-x: clip;
+
+    /* FIX 1: Turn the page layout into a flex column */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background overlay layer for breathing and shifting colors */
+body::before {
+    content: "";
+    position: fixed;
+    top: -30%;
+    left: -30%;
+    width: 160%;
+    height: 160%;
+    z-index: -1;
+
+    /* Vibrant medical/healthcare color accents */
+    background-image:
+        radial-gradient(at 15% 20%, rgba(0, 180, 216, 0.45) 0px, transparent 45%),
+        /* Medical Cyan */
+        radial-gradient(at 85% 15%, rgba(138, 43, 226, 0.4) 0px, transparent 45%),
+        /* Vivid Purple */
+        radial-gradient(at 50% 80%, rgba(255, 105, 180, 0.4) 0px, transparent 45%),
+        /* Soft Pink */
+        radial-gradient(at 80% 85%, rgba(0, 204, 153, 0.35) 0px, transparent 45%);
+    /* Mint Teal */
+
+    /* Triggers the background shifting */
+    animation: colorBreath 12s ease-in-out infinite alternate;
+}
+
+/* ─── ANIMATION LOGIC ─── */
+
+/* 1. Dynamic Mesh Shifting */
+@keyframes colorBreath {
+    0% {
+        transform: scale(0.92) rotate(0deg);
+        filter: hue-rotate(0deg) blur(5px);
+        opacity: 0.75;
+    }
+
+    50% {
+        transform: scale(1.08) rotate(3deg);
+        filter: hue-rotate(60deg) blur(0px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1) rotate(-2deg);
+        filter: hue-rotate(120deg) blur(8px);
+        opacity: 0.85;
+    }
+}
+
+/* 2. Neon Breathing Glow exclusively for the Hero Container Component */
+@keyframes neonWidgetBreath {
+    0% {
+        border-color: rgba(0, 180, 216, 0.5);
+        box-shadow: 0 0 20px rgba(0, 180, 216, 0.4);
+    }
+
+    50% {
+        border-color: rgba(138, 43, 226, 0.8);
+        box-shadow: 0 0 35px rgba(138, 43, 226, 0.7);
+    }
+
+    100% {
+        border-color: rgba(0, 204, 153, 0.5);
+        box-shadow: 0 0 20px rgba(0, 204, 153, 0.4);
+    }
+}
+
+/* ─── LAYOUT & CONTENT BLOCKS ─── */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.logo-text span {
+    color: var(--primary);
+}
+
+.logo-sub {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 400;
+    margin-left: 5px;
+    letter-spacing: 0.5px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    margin-left: 30px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.main-wrapper {
+    /* FIX 2: Grow to take up all empty space, forcing footer down */
+    flex: 1 0 auto;
+    padding: 40px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The main widget container holding everything from the layout image */
+.hero-container {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://freepik.com');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 60px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    width: 100%;
+    max-width: 1300px;
+    color: white;
+
+    /* Neon Border Glow Tracker */
+    box-sizing: border-box;
+    border: 5px solid transparent;
+    animation: neonWidgetBreath 8s ease-in-out infinite alternate;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    color: white;
+    margin-top: 0;
+}
+
+.hero-content p {
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+.cta-btn {
+    background-color: var(--primary);
+    color: white;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+}
+
+.cta-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.clinic-dashboard {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Dashboard Info Cards */
+.dashboard-card {
+    background: rgba(0, 0, 0, 0.5) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    transform: none !important;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-card h3 {
+    color: white !important;
+    margin: 0 0 5px 0;
+}
+
+.dashboard-card p {
+    color: #cbd5e1 !important;
+    margin: 0;
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* FIX 3: Prevent footer from compressing or shrinking */
+.main-footer {
+    background-color: var(--secondary);
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.main-footer b {
+    color: #fff;
+}
+
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+        padding: 40px 20px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .dashboard-card {
+        text-align: left;
+    }
+}

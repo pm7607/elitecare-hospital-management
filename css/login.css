@@ -1,0 +1,206 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #0f172a;
+    background:
+        radial-gradient(circle at top left, rgba(13, 148, 136, 0.12), transparent 24%),
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.10), transparent 22%),
+        linear-gradient(180deg, #ffffff 0%, #f3f7fb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.50)),
+        radial-gradient(circle at 18% 18%, rgba(13, 148, 136, 0.06), transparent 20%),
+        radial-gradient(circle at 82% 14%, rgba(37, 99, 235, 0.05), transparent 18%),
+        radial-gradient(circle at 72% 82%, rgba(20, 184, 166, 0.05), transparent 20%);
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+}
+
+.container form {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid rgba(219, 227, 234, 0.92);
+    border-radius: 28px;
+    padding: 30px 28px 28px;
+    box-shadow:
+        0 24px 70px rgba(15, 23, 42, 0.12),
+        0 8px 18px rgba(15, 118, 110, 0.05);
+    text-align: left;
+    overflow: hidden;
+}
+
+.container form::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #0f766e, #2563eb);
+}
+
+.logo-box {
+    margin-bottom: 16px;
+    text-align: center;
+    /* Logo ne horizontally center karva mate */
+}
+
+.logo-box a {
+    display: inline-block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logo {
+    width: 100px;
+    margin: 0 auto 20px auto;
+    /* auto margin thi image proper center thase */
+    display: block;
+}
+
+.welcome-heading {
+    margin: 8px 0 6px;
+    font-size: 2rem;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: #0f172a;
+    text-align: center;
+    /* Heading ne center karva mate */
+}
+
+.sub-text {
+    margin: 0 0 18px;
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: center;
+    /* Sub-text ne center karva mate */
+}
+
+.label-td {
+    margin-bottom: 14px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #475569;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.input-text {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #dbe4ef;
+    border-radius: 14px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.96rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.input-text:focus {
+    outline: none;
+    border-color: #0f766e;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.10);
+}
+
+.alert {
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin: 0 0 14px;
+    text-align: left;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.alert.success {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.alert.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f766e, #2563eb);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+    box-shadow: 0 18px 34px rgba(37, 99, 235, 0.24);
+}
+
+.signup-text {
+    margin-top: 16px;
+    color: #64748b;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.hover-link1 {
+    color: #0f766e;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.hover-link1:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .container form {
+        padding: 24px 16px 20px;
+        border-radius: 20px;
+    }
+
+    .welcome-heading {
+        font-size: 1.65rem;
+    }
+}

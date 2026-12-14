@@ -1,0 +1,94 @@
+/*
+  responsive-global.css
+  ----------------------
+  Site-wide, non-destructive responsive fixes.
+  Loaded LAST on every page (admin / doctor / patient / public) so it only
+  patches mobile behaviour and never changes the existing desktop UI or layout.
+  Goal: no page-wide horizontal/vertical overflow on phones, and the same
+  baseline mobile behaviour on every page.
+*/
+
+/* 1. Universal box model so padding/border never add hidden width */
+html {
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* 2. Never allow the page itself to scroll sideways */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* 3. Media & embeds never exceed their container */
+img, video, iframe, svg, embed, object {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 4. Tables are the #1 cause of horizontal page-scroll on phones.
+   Wrap them in <div class="table-responsive"> ... </div> and only the
+   table scrolls sideways (with a visible hint), the page itself never does. */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive > table {
+    min-width: 600px;
+}
+
+/* Fallback for any table not yet wrapped: keep it from blowing out the page */
+table {
+    max-width: 100%;
+}
+
+/* 5. Long, unbroken text/URLs shouldn't force extra width */
+p, td, th, li, span, a {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* 6. Common layout shells used across admin/doctor/patient panels:
+   on phones the fixed sidebar becomes an off-canvas panel (already toggled
+   by each page's own JS) and the main content takes the full width instead
+   of leaving a reserved margin for a sidebar that is no longer docked. */
+@media (max-width: 768px) {
+
+    .main-content,
+    .content,
+    .dashboard-content,
+    main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Any element pinned to a fixed pixel width becomes fluid instead */
+    .container,
+    .card,
+    .box,
+    .panel,
+    .form-container,
+    .table-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Rows of side-by-side columns stack instead of squeezing/overflowing */
+    .row,
+    .grid,
+    .flex-row {
+        flex-wrap: wrap !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 15px;
+    }
+}
